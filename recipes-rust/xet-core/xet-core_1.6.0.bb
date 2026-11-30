@@ -13,7 +13,9 @@ inherit cargo cargo-update-recipe-crates pkgconfig
 
 require ${BPN}-crates.inc
 
-DEPENDS += "openssl"
+DEPENDS += "openssl \
+            libgit2 \
+            "
 
 # Build only the git-xet CLI binary from the workspace
 CARGO_BUILD_FLAGS += "--package git_xet --bin git-xet"
