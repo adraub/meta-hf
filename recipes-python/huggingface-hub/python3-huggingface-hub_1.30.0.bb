@@ -8,6 +8,7 @@ inherit pypi python_setuptools_build_meta
 SRC_URI[sha256sum] = "e6a6120bc8c8e2723d03648434ee247088cceb55ba7067e7d34d692cad5fdb57"
 
 RDEPENDS:${PN} += "\
+    python3-click \
     python3-filelock \
     python3-fsspec \
     python3-hf-xet \
