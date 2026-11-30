@@ -1,5 +1,5 @@
 SUMMARY = "Minimalist ML framework for Rust"
-LICENSE = "Apache-2.0 & MIT"
+LICENSE = "Apache-2.0 AND MIT"
 LIC_FILES_CHKSUM = "file://LICENSE-APACHE;md5=86d3f3a95c324c9479bd8986968f4327 \
                     file://LICENSE-MIT;md5=b377b220f43d747efdec40d69fcaa69d \
                     file://candle-core/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
@@ -11,7 +11,10 @@ SRCREV = "31f35b147389700ed2a178ee66a91c3cc25cc80d"
 
 inherit cargo cargo-update-recipe-crates pkgconfig
 
-DEPENDS += "openssl openssl-native"
+DEPENDS += "openssl \
+            openssl-native \
+            zstd \
+            "
 
 export OPENSSL_NO_VENDOR = "1"
 
