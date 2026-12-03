@@ -79,8 +79,8 @@ def pypi_req_to_yocto_pkg(req_string):
     match = re.match(r'^([a-zA-Z0-9_\-\.]+)', req_string.strip())
     if match:
         raw_name = match.group(1)
-        # remove 'python-' prefix if present
-        if 'python-' in raw_name:
+        # remove 'python-' prefix if present, except for python-dotenv
+        if 'python-' in raw_name and 'python-dotenv' not in raw_name:
             raw_name = raw_name.replace('python-', '', 1)
         # Standard Yocto conversion: lower case, replace underscores with dashes
         clean_name = raw_name.lower().replace('_', '-')
