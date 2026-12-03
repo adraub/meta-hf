@@ -9,13 +9,11 @@ SRC_URI[sha256sum] = "bf4108fc76e933ea4969b61b1e281a2d232dd3e43361d1fdca5e2e029d
 
 PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'vulkan', d)}"
 PACKAGECONFIG[vulkan] = "-DGGML_VULKAN=ON -DVulkan_INCLUDE_DIR=${STAGING_INCDIR} -DVulkan_LIBRARY=${STAGING_LIBDIR}/libvulkan.so -DGGML_SHADER_NATIVE_PATH=${STAGING_DIR_NATIVE},-DGGML_VULKAN=OFF,vulkan-headers vulkan-loader spirv-headers shaderc-native,vulkan-loader"
+PACKAGECONFIG[openblas] = "-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS -DBLAS_INCLUDE_DIRS=${STAGING_INCDIR}/openblas,-DGGML_BLAS=OFF,openblas"
 
-# Disable ccache,enable openblas
+# Disable ccache
 export CMAKE_ARGS = "-DGGML_CCACHE=OFF \
     -DGGML_NATIVE=OFF \
-    -DGGML_BLAS=ON \
-    -DGGML_BLAS_VENDOR=OpenBLAS \
-    -DBLAS_INCLUDE_DIRS=${STAGING_INCDIR}/openblas \
     ${PACKAGECONFIG_CONFARGS} \
     -DCMAKE_SYSTEM_NAME=Linux \
     -DCMAKE_SYSTEM_PROCESSOR=${TARGET_ARCH} \
@@ -41,7 +39,6 @@ DEPENDS += "\
     python3-setuptools-native \
     cmake-native \
     ninja-native \
-    openblas \
     openssl \
     "
 
@@ -50,6 +47,5 @@ RDEPENDS:${PN} += "\
     python3-jinja2 \
     python3-numpy \
     python3-typing-extensions \
-    openblas \
     openssl \
     "

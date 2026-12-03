@@ -9,11 +9,12 @@ SRCREV = "417a024b4fb6bc3116d41af7c067166a039bdf12"
 
 inherit cmake pkgconfig
 
-# Enable OpenBLAS and OpenMP by default; enable Vulkan automatically if "vulkan" is in DISTRO_FEATURES
-PACKAGECONFIG ??= "openblas openmp ${@bb.utils.filter('DISTRO_FEATURES', 'vulkan', d)}"
+# Enable Vulkan and/or OpenCL automatically if present in DISTRO_FEATURES
+PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'vulkan opencl', d)}"
 
-PACKAGECONFIG[openblas] = "-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS,-DGGML_BLAS=OFF,openblas"
+PACKAGECONFIG[openblas] = "-DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS -DBLAS_INCLUDE_DIRS=${STAGING_INCDIR}/openblas,-DGGML_BLAS=OFF,openblas"
 PACKAGECONFIG[vulkan] = "-DGGML_VULKAN=ON -DVulkan_GLSLC_EXECUTABLE=${STAGING_BINDIR_NATIVE}/glslc,-DGGML_VULKAN=OFF,vulkan-loader vulkan-headers spirv-headers shaderc-native"
+PACKAGECONFIG[opencl] = "-DGGML_OPENCL=ON,-DGGML_OPENCL=OFF,opencl-headers virtual/libopencl1"
 PACKAGECONFIG[openmp] = "-DGGML_OPENMP=ON,-DGGML_OPENMP=OFF"
 PACKAGECONFIG[backend-dl] = "-DGGML_BACKEND_DL=ON,-DGGML_BACKEND_DL=OFF"
 
