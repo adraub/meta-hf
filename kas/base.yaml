@@ -61,9 +61,6 @@ repos:
     path: "build/layers/meta-virtualization"
 
   meta-hf:
-    url: "https://github.com/adraub/meta-hf.git"
-    branch: "wrynose"
-    path: "build/layers/meta-hf"
 
 local_conf_header:
   python-ai-scipy-support: |
