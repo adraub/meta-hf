@@ -9,6 +9,7 @@ OpenEmbedded/Yocto layer providing recipes for Hugging Face 🤗 open-source lib
 - hf-xet
 - huggingface-hub
 - kernels
+- lerobot
 - llama-cpp
 - optimum
 - safetensors

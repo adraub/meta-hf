@@ -1,0 +1,29 @@
+From: adraub <adraub@gmail.com>
+Subject: [PATCH] setup.py: remove pkg_resources and setup_requires
+
+pkg_resources was removed in setuptools >= 82 and setuptools-scm is not
+needed when building from the PyPI source archive.
+
+Upstream-Status: Inappropriate [oe-specific]
+
+--- a/setup.py
++++ b/setup.py
+@@ -1,17 +1,10 @@
+ # Distutils script for python-xlib
+ 
+-from pkg_resources import parse_requirements
+-from setuptools import (__version__ as setuptools_version, setup)
+-
+-
+-# Check setuptools is recent enough to support `setup.cfg`.
+-setuptools_require = next(parse_requirements('setuptools>=30.3.0'))
+-assert setuptools_version in setuptools_require, '{} is required'.format(setuptools_require)
++from setuptools import setup
+ 
+ 
+ setup(
+     install_requires=['six>=1.10.0'],
+-    setup_requires=['setuptools-scm'],
+     packages=[
+         'Xlib',
+         'Xlib.ext',

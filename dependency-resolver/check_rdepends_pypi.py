@@ -71,7 +71,7 @@ def pypi_req_to_yocto_pkg(req_string):
     elif 'python_version <' in req_string or 'python_version<' in req_string:
         print("Ignored legacy python dependency: " +req_string)
         return None
-    elif 'setuptools' in req_string or 'cython' in req_string or 'packaging' in req_string:
+    elif 'setuptools' in req_string or 'cython' in req_string or 'packaging' in req_string or 'cmake' in req_string:
         return None  # These are typically provided by the build system and not needed in RDEPENDS
         
     # Extract the base package name (ignore version constraints and environment markers)

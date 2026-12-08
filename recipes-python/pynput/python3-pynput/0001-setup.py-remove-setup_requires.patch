@@ -1,0 +1,19 @@
+From: adraub <adraub@gmail.com>
+Subject: [PATCH] setup.py: remove setup_requires for offline builds
+
+Remove setup_requires (setuptools-lint, sphinx, twine, six) which are
+not needed to build the wheel and cause network access during offline
+Yocto builds.
+
+Upstream-Status: Inappropriate [oe-specific]
+
+--- a/setup.py
++++ b/setup.py
+@@ -92,7 +92,6 @@
+     long_description=README + '\n\n' + CHANGES,
+ 
+     install_requires=RUNTIME_PACKAGES,
+-    setup_requires=RUNTIME_PACKAGES + SETUP_PACKAGES,
+     extras_require=EXTRA_PACKAGES,
+ 
+     author=INFO['author'],
