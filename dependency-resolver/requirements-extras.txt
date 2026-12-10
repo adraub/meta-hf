@@ -1,2 +1,3 @@
-transformers[chat_template,sentencepiece,tiktoken,video,vision]
 datasets[audio,vision]
+lerobot[dataset,hardware,viz]
+transformers[chat_template,sentencepiece,tiktoken,video,vision]
