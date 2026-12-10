@@ -17,9 +17,8 @@ RDEPENDS:${PN} += " \
     python3-typer \
     "
 
-PACKAGECONFIG[vision] = ",,,python3-pillow python3-torchvision"
-PACKAGECONFIG[video] = ",,,python3-av"
-PACKAGECONFIG[timm] = ",,,python3-timm"
+PACKAGECONFIG[chat_template] = ",,,python3-jinja2"
 PACKAGECONFIG[sentencepiece] = ",,,python3-sentencepiece python3-protobuf"
 PACKAGECONFIG[tiktoken] = ",,,python3-tiktoken python3-blobfile"
-PACKAGECONFIG[chat_template] = ",,,python3-jinja2"
+PACKAGECONFIG[video] = ",,,python3-av"
+PACKAGECONFIG[vision] = ",,,python3-pillow python3-torchvision"

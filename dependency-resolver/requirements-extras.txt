@@ -1,0 +1,1 @@
+transformers[chat_template,sentencepiece,tiktoken,video,vision]

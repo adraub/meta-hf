@@ -10,7 +10,9 @@ build/
 .kas_shell_history
 
 #Dependency checker artifacts
-dependency-checker/build
-dependency-checker/venv-res
-dependency-checker/*.txt
-dependency-checker/*.json
+dependency-resolver/build
+dependency-resolver/venv-res
+dependency-resolver/*.json
+dependency-resolver/requirements.txt
+dependency-resolver/yocto-python3-versions.txt
+dependency-resolver/resolved-requirements.txt

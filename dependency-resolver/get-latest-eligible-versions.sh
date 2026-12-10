@@ -36,6 +36,7 @@ BEGIN {
 sed -i 's/\bpytorch==/torch==/g' yocto-python3-versions.txt 
 
 ls -1 ../recipes-python/ > requirements.txt
+cat requirements-extras.txt >> requirements.txt
 
 mkdir -p venv-res
 cd venv-res
