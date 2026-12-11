@@ -8,7 +8,6 @@ SRC_URI[sha256sum] = "a153be279169b55b92d8000bf4af294aed684503d091cca7804da2dd8a
 RDEPENDS:${PN} += " \
     python3-huggingface-hub \
     python3-numpy \
-    python3-packaging \
     python3-pyyaml \
     python3-regex \ 
     python3-safetensors \

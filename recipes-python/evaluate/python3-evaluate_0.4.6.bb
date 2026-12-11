@@ -12,7 +12,6 @@ RDEPENDS:${PN} += " \
     python3-huggingface-hub \
     python3-multiprocess \
     python3-numpy \
-    python3-packaging \
     python3-pandas \
     python3-requests \
     python3-tqdm \

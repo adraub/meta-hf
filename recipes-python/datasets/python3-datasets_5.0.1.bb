@@ -13,7 +13,6 @@ RDEPENDS:${PN} += " \
     python3-huggingface-hub \
     python3-multiprocess \
     python3-numpy \
-    python3-packaging \
     python3-pandas \
     python3-pyarrow \
     python3-pyyaml \
@@ -21,3 +20,6 @@ RDEPENDS:${PN} += " \
     python3-tqdm \
     python3-xxhash \
 "
+
+PACKAGECONFIG[vision] = ",,,python3-pillow"
+PACKAGECONFIG[audio] = ",,,python3-pytorch python3-torchcodec"

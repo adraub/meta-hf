@@ -12,7 +12,6 @@ RDEPENDS:${PN} += "\
     python3-fsspec \
     python3-hf-xet \
     python3-httpx \
-    python3-packaging \
     python3-pyyaml \
     python3-tqdm \
     python3-typer \

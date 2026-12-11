@@ -11,7 +11,6 @@ SRC_URI += "file://LICENSE"
 RDEPENDS:${PN} += "\
     python3-huggingface-hub \
     python3-kernels-data \
-    python3-packaging \
     python3-pyyaml \
     python3-sigstore \
     python3-tomlkit \
