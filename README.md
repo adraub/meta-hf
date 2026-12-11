@@ -1,5 +1,6 @@
 # meta-hf
-OpenEmbedded/Yocto layer providing recipes for Hugging Face open-source libraries:
+OpenEmbedded/Yocto layer providing recipes for Hugging Face 🤗 open-source libraries:
+- bitsandbytes
 - candle
 - datasets
 - diffusers
@@ -9,6 +10,7 @@ OpenEmbedded/Yocto layer providing recipes for Hugging Face open-source librarie
 - huggingface-hub
 - kernels
 - llama-cpp
+- optimum
 - safetensors
 - smolagents
 - timm
