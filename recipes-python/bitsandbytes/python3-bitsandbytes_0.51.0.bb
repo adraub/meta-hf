@@ -6,7 +6,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=901f6cd9846257b3a9c69dbd0a49caf1"
 
 SRC_URI = "git://github.com/bitsandbytes-foundation/bitsandbytes.git;protocol=https;branch=main;tag=${PV}"
-SRCREV = "08a9956b939857ae2c4fbd56753960cc370fa7cf"
+SRCREV = "29e6264c971d7da0f1737466eab600a4d7e8ce49"
 
 inherit cmake python_setuptools_build_meta
 

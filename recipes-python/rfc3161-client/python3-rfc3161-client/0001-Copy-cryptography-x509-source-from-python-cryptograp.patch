@@ -1,17 +1,17 @@
-From 568f6fe49f2bbe22a5df1b2dab68abe6e203031b Mon Sep 17 00:00:00 2001
+From d8b2a171f9d9841820c37e8dc7636ead7ae1f37a Mon Sep 17 00:00:00 2001
 From: adraub <adraub@gmail.com>
-Date: Mon, 7 Sep 2026 20:41:02 +0200
-Subject: [PATCH] Copy cryptography-x509 source from python-cryptography 49.0.0
+Date: Sat, 12 Dec 2026 00:13:10 +0100
+Subject: [PATCH] Copy cryptography-x509 source from python-cryptography 50.0.1
  since no crates.io exists
-Upstream-Status: Inappropriate
 
+Upstream-Status: Inappropriate
 ---
  Cargo.lock                                 |   3 +-
  Cargo.toml                                 |   2 +-
  rust/Cargo.toml                            |   2 +-
  rust/cryptography-x509/Cargo.toml          |   9 +
  rust/cryptography-x509/src/certificate.rs  |  70 ++
- rust/cryptography-x509/src/common.rs       | 808 +++++++++++++++++++++
+ rust/cryptography-x509/src/common.rs       | 811 +++++++++++++++++++++
  rust/cryptography-x509/src/crl.rs          |  69 ++
  rust/cryptography-x509/src/csr.rs          |  65 ++
  rust/cryptography-x509/src/ec_constants.rs | 125 ++++
@@ -20,12 +20,12 @@ Upstream-Status: Inappropriate
  rust/cryptography-x509/src/name.rs         |  90 +++
  rust/cryptography-x509/src/ocsp_req.rs     |  45 ++
  rust/cryptography-x509/src/ocsp_resp.rs    |  93 +++
- rust/cryptography-x509/src/oid.rs          | 181 +++++
+ rust/cryptography-x509/src/oid.rs          | 183 +++++
  rust/cryptography-x509/src/pkcs12.rs       |  85 +++
- rust/cryptography-x509/src/pkcs7.rs        | 179 +++++
+ rust/cryptography-x509/src/pkcs7.rs        | 185 +++++
  rust/cryptography-x509/src/pkcs8.rs        |  12 +
  rust/tsp-asn1/Cargo.toml                   |   2 +-
- 19 files changed, 2256 insertions(+), 5 deletions(-)
+ 19 files changed, 2267 insertions(+), 5 deletions(-)
  create mode 100644 rust/cryptography-x509/Cargo.toml
  create mode 100644 rust/cryptography-x509/src/certificate.rs
  create mode 100644 rust/cryptography-x509/src/common.rs
@@ -43,21 +43,21 @@ Upstream-Status: Inappropriate
  create mode 100644 rust/cryptography-x509/src/pkcs8.rs
 
 diff --git a/Cargo.lock b/Cargo.lock
-index 080d68c..40b1102 100644
+index b172fcf..7fb570e 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
 @@ -97,8 +97,7 @@ dependencies = [
  
  [[package]]
  name = "cryptography-x509"
--version = "0.49.0"
--source = "git+https://github.com/pyca/cryptography.git?tag=49.0.0#e300bbe2f1bec75e5ee7e0ab7b196958831b3db6"
+-version = "0.50.1"
+-source = "git+https://github.com/pyca/cryptography.git?tag=50.0.1#ffde75a2b594822c740a2e4748b56c00548302bf"
 +version = "0.0.1"
  dependencies = [
   "asn1",
  ]
 diff --git a/Cargo.toml b/Cargo.toml
-index 4542a02..552248f 100644
+index 1b6518f..ec47e43 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -4,11 +4,11 @@ resolver = "2"
@@ -69,7 +69,7 @@ index 4542a02..552248f 100644
  
  [workspace.dependencies]
  asn1 = "0.24.1"
--cryptography-x509 = { git = "https://github.com/pyca/cryptography.git", tag = "49.0.0" }
+-cryptography-x509 = { git = "https://github.com/pyca/cryptography.git", tag = "50.0.1" }
  hex = "0.4"
  
  [workspace.package]
@@ -180,10 +180,10 @@ index 0000000..73565d3
 +}
 diff --git a/rust/cryptography-x509/src/common.rs b/rust/cryptography-x509/src/common.rs
 new file mode 100644
-index 0000000..f7fd0c2
+index 0000000..77f6117
 --- /dev/null
 +++ b/rust/cryptography-x509/src/common.rs
-@@ -0,0 +1,808 @@
+@@ -0,0 +1,811 @@
 +// This file is dual licensed under the terms of the Apache License, Version
 +// 2.0, and the BSD License. See the LICENSE file in the root of this repository
 +// for complete details.
@@ -255,6 +255,9 @@ index 0000000..f7fd0c2
 +    MlKem768,
 +    #[defined_by(oid::ML_KEM_1024_OID)]
 +    MlKem1024,
++
++    #[defined_by(oid::UNSIGNED_OID)]
++    Unsigned,
 +
 +    // These encodings are only used in SPKI AlgorithmIdentifiers.
 +    #[defined_by(oid::EC_OID)]
@@ -1950,10 +1953,10 @@ index 0000000..495dee5
 +}
 diff --git a/rust/cryptography-x509/src/oid.rs b/rust/cryptography-x509/src/oid.rs
 new file mode 100644
-index 0000000..a383b90
+index 0000000..9f54fea
 --- /dev/null
 +++ b/rust/cryptography-x509/src/oid.rs
-@@ -0,0 +1,181 @@
+@@ -0,0 +1,183 @@
 +// This file is dual licensed under the terms of the Apache License, Version
 +// 2.0, and the BSD License. See the LICENSE file in the root of this repository
 +// for complete details.
@@ -2071,6 +2074,8 @@ index 0000000..a383b90
 +
 +pub const ML_KEM_768_OID: asn1::ObjectIdentifier = asn1::oid!(2, 16, 840, 1, 101, 3, 4, 4, 2);
 +pub const ML_KEM_1024_OID: asn1::ObjectIdentifier = asn1::oid!(2, 16, 840, 1, 101, 3, 4, 4, 3);
++
++pub const UNSIGNED_OID: asn1::ObjectIdentifier = asn1::oid!(1, 3, 6, 1, 5, 5, 7, 6, 36);
 +
 +// Hashes
 +pub const SHA1_OID: asn1::ObjectIdentifier = asn1::oid!(1, 3, 14, 3, 2, 26);
@@ -2228,10 +2233,10 @@ index 0000000..9935d3b
 +}
 diff --git a/rust/cryptography-x509/src/pkcs7.rs b/rust/cryptography-x509/src/pkcs7.rs
 new file mode 100644
-index 0000000..5538675
+index 0000000..3cdea06
 --- /dev/null
 +++ b/rust/cryptography-x509/src/pkcs7.rs
-@@ -0,0 +1,179 @@
+@@ -0,0 +1,185 @@
 +// This file is dual licensed under the terms of the Apache License, Version
 +// 2.0, and the BSD License. See the LICENSE file in the root of this repository
 +// for complete details.
@@ -2267,6 +2272,12 @@ index 0000000..5538675
 +    Data(Option<asn1::Explicit<&'a [u8], 0>>),
 +    #[defined_by(PKCS7_ENCRYPTED_DATA_OID)]
 +    EncryptedData(asn1::Explicit<EncryptedData<'a>, 0>),
++
++    #[default]
++    Unknown(
++        asn1::ObjectIdentifier,
++        Option<asn1::Explicit<asn1::Tlv<'a>, 0>>,
++    ),
 +}
 +
 +// RFC 2315 section 9.1
