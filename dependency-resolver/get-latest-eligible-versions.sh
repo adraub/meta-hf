@@ -1,5 +1,8 @@
 # Script to be run inside the ci folder within kas venv
 
+# exit on failure 
+set -euo pipefail
+
 RECIPES_DIR="../recipes-python"
 
 # Exclude recipes obtained by meta-hf
@@ -13,7 +16,15 @@ META_HF_RECIPES=$( {
 # - mpmath, setuptools
 EXCLUDE_PACKAGES="mpmath setuptools setuptools-declarative-requirements ${META_HF_RECIPES}"
 
-kas shell ../kas/build-qemux86-64-rolling.yaml --command "bitbake -s" | awk -v exclude="${EXCLUDE_PACKAGES}" '
+BITBAKE_OUT=$(mktemp)
+trap 'rm -f "${BITBAKE_OUT}"' EXIT
+
+if ! kas shell ../kas/build-qemux86-64-rolling.yaml --command "bitbake -s" > "${BITBAKE_OUT}"; then
+    cat "${BITBAKE_OUT}" >&2
+    exit 1
+fi
+
+awk -v exclude="${EXCLUDE_PACKAGES}" '
 BEGIN {
     split(exclude, arr, " ");
     for (i in arr) {
@@ -30,7 +41,7 @@ BEGIN {
     if (!(name in skip)) {
         print name "==" ver;
     }
-}' > yocto-python3-versions.txt
+}' "${BITBAKE_OUT}" > yocto-python3-versions.txt
 
 # Replace recipe named pytorch by torch to match PyPi package naming
 sed -i 's/\bpytorch==/torch==/g' yocto-python3-versions.txt 
