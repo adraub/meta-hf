@@ -15,6 +15,5 @@ RDEPENDS:${PN} += "\
     python3-httpx \
     python3-pyyaml \
     python3-tqdm \
-    python3-typer \
     python3-typing-extensions \
     "

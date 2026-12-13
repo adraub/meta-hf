@@ -44,7 +44,6 @@ DEPENDS += " \
 
 RDEPENDS:${PN} += " \
     ffmpeg \
-    python3-pytorch \
 "
 
 # Fixes QA Issue: libtorchcodec_pybind_ops.so
