@@ -1,2 +1,4 @@
 transformers[chat_template,sentencepiece,tiktoken,video,vision]
 datasets[audio,vision]
+# hf-xet is tied to rust wrynose version
+hf-xet==1.6.0
