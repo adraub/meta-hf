@@ -40,11 +40,7 @@ repos:
       meta-networking:
       meta-multimedia:
 
-  meta-clang:
-    url: "https://github.com/kraj/meta-clang.git"
-    branch: "wrynose"
-    path: "build/layers/meta-clang"
-
+  # Optional to get support for numba
   meta-clang-revival:
     url: "https://github.com/zboszor/meta-clang-revival.git"
     branch: "wrynose"

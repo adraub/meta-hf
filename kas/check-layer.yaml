@@ -1,0 +1,37 @@
+header:
+  version: 14
+  includes:
+    - base.yaml
+
+# Default machine for env setup; yocto-check-layer overrides this via --machines
+machine: qemux86-64
+
+repos:
+  meta-openembedded:
+    layers:
+      meta-oe: disabled
+      meta-python: disabled
+      meta-filesystems: disabled
+      meta-networking: disabled
+      meta-multimedia: disabled
+
+  meta-clang-revival:
+    layers:
+      .: disabled
+
+  meta-python-ai:
+    layers:
+      .: disabled
+
+  meta-virtualization:
+    layers:
+      .: disabled
+
+  meta-hf:
+    layers:
+      .: disabled
+
+local_conf_header:
+  # Clear meta-hf packages from IMAGE_INSTALL so baseline parsing
+  # succeeds before yocto-check-layer adds meta-hf.
+  image_append: ""
