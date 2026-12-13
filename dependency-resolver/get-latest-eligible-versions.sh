@@ -59,7 +59,9 @@ RESOLUTION_REPORT="resolved-dependencies.json"
 RESOLVED_VERSIONS="resolved-requirements.txt"
 
 echo "Resolving dependencies with pip (dry-run)..."
-if ! pip install -r requirements.txt -c yocto-python3-versions.txt --dry-run --report "${RESOLUTION_REPORT}"; then
+if ! pip install -r requirements.txt -c yocto-python3-versions.txt \
+    --extra-index-url https://download.pytorch.org/whl/cpu \
+    --dry-run --report "${RESOLUTION_REPORT}"; then
     echo "Error: pip dry-run dependency resolution failed." >&2
     exit 1
 fi

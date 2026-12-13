@@ -12,11 +12,16 @@ except ImportError:
         def parse_version(v):
             return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', v) if x]
 
+def filter_version(v_str):
+    m = re.match(r"(\d+(?:\.\d+)*)", v_str.strip())
+    return m.group(1) if m else v_str
+
 def safe_parse_version(v_str):
+    filtered = filter_version(v_str)
     try:
-        return parse_version(v_str)
+        return parse_version(filtered)
     except Exception:
-        return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', v_str) if x]
+        return [int(x) if x.isdigit() else x for x in re.split(r'(\d+)', filtered) if x]
 
 def normalize_name(name):
     return re.sub(r"[-_.]+", "-", name).strip().lower()
