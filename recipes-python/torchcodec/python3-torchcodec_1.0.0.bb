@@ -47,7 +47,6 @@ do_compile:prepend() {
 
 RDEPENDS:${PN} += " \
     ffmpeg \
-    python3-pytorch \
 "
 
 SKIP_FILEDEPS:${PN} = "1"

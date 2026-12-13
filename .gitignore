@@ -16,3 +16,4 @@ dependency-resolver/*.json
 dependency-resolver/requirements.txt
 dependency-resolver/yocto-python3-versions.txt
 dependency-resolver/resolved-requirements.txt
+*.pyc

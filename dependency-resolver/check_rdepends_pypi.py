@@ -112,6 +112,8 @@ def main():
     # Use PYPI_PACKAGE if defined, otherwise default to the parsed filename name
     pypi_name = vars['PYPI_PACKAGE'] if vars['PYPI_PACKAGE'] else bb_name
     yocto_rdepends = vars['RDEPENDS']
+    yocto_python_rdepends = {pkg for pkg in yocto_rdepends if pkg.startswith('python3-')}
+    yocto_non_python_rdepends = yocto_rdepends - yocto_python_rdepends
 
     print(f"Analyzing Recipe: {os.path.basename(args.recipe)}")
     print(f"  Target PyPI Package: {pypi_name}=={bb_version}")
@@ -128,8 +130,8 @@ def main():
 
     # 5. Compare and Report
     print("\n--- Validation Results ---")
-    missing_in_recipe = expected_rdepends - yocto_rdepends
-    extra_in_recipe = yocto_rdepends - expected_rdepends
+    missing_in_recipe = expected_rdepends - yocto_python_rdepends
+    extra_in_recipe = yocto_python_rdepends - expected_rdepends
     
     if not missing_in_recipe and not extra_in_recipe:
         print("✅ RDEPENDS:${PN} matches PyPI requirements exactly.")
@@ -145,7 +147,8 @@ def main():
                 print(f"    - {pkg}")
                 
         print("\nSuggested RDEPENDS:${PN} line:")
-        suggested_line = ' \\\n    '.join(sorted(expected_rdepends))
+        suggested_rdepends = expected_rdepends | yocto_non_python_rdepends
+        suggested_line = ' \\\n    '.join(sorted(suggested_rdepends))
         print(f'RDEPENDS:${{PN}} = "\\\n    {suggested_line} \\\n"')
 
 if __name__ == "__main__":
