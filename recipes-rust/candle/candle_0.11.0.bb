@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE-APACHE;md5=86d3f3a95c324c9479bd8986968f4327 \
                     file://candle-core/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 SRC_URI = "git://github.com/huggingface/candle.git;protocol=https;nobranch=1 \
-           file://0001-Add-lockfile-for-recipecrates.patch"
+           file://Cargo.lock;subdir=${BB_GIT_DEFAULT_DESTSUFFIX}"
 
 SRCREV = "31f35b147389700ed2a178ee66a91c3cc25cc80d"
 
